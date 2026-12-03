@@ -1,31 +1,43 @@
 # Let's Grunt
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [MIT](LICENSE)
 
-Plan before touching the tree. Review the skeleton before writing business logic. Let's Grunt provides four workflow skills and an optional read-only reviewer. Use a host that can load skill instructions and access the bundled workflow within the project's permissions.
+**Start with one sentence. Agree on what to build. Review the skeleton before writing business logic.**
 
-![Workflow overview: clarify scope in Plan, pin acceptance in Spec, implement and verify in Build, then hand over at step 17.](docs/images/workflow.en.svg)
+A set of four workflow skills and an optional independent, read-only reviewer for coding agents. No separate bot or spec template needed. If decisions are missing, Plan asks one batch of up to **3 key questions and 2 optional preferences**, then shows the proposal.
 
-## Quick Start · Codex
+[Quick Start](#quick-start) · [Android case study](#worked-example-lite-crma) · [How it works](#how-it-works)
 
-**1. Install into a new demo project.** With Git and Codex available, run this in a parent folder where neither name below exists:
+## Quick Start
+
+**1. Choose your host.** These are project-level paths; the demo script won't install anything globally.
+
+| Host | Set `skill_root` to | Start in your coding agent |
+| --- | --- | --- |
+| Codex | `.agents/skills` | `$lg-plan` |
+| Claude Code | `.claude/skills` | `/lg-plan` |
+| OpenCode | `.opencode/skills` | Select and verify native **Plan** via `/agents`, then load `lg-plan` |
+
+**2. Install in a fresh demo folder** (macOS/Linux, Git required). Change the first line for your host. Run the block from a parent directory where neither folder name exists.
 
 ```sh
+skill_root=.agents/skills
 git clone --depth 1 https://github.com/cl920401/lets-grunt.git lets-grunt-skills &&
-mkdir -p lets-grunt-demo/.agents/skills &&
-cp -R lets-grunt-skills/skills/lg-* lets-grunt-demo/.agents/skills/ &&
+mkdir lets-grunt-demo &&
+mkdir -p "lets-grunt-demo/$skill_root" &&
+cp -R lets-grunt-skills/skills/lg-* "lets-grunt-demo/$skill_root/" &&
 cd lets-grunt-demo
 ```
 
-**2. Open a new Codex session in `lets-grunt-demo`.** Paste this into Codex chat, not your shell:
+**3. Open a fresh agent session in `lets-grunt-demo`.** Use the host entry above. For Codex, send this in chat, not in the shell:
 
 ```text
 $lg-plan Build a small local CLI that turns a title into a URL slug.
 ```
 
-**3. Review the plan and move forward.** Answer the question batch only if needed. Follow the suggested next entry (`$lg-spec`, then `$lg-build`) when ready. Or tell Codex, “Guide this through delivery and continue after each required decision or approval.” Independent checks and step approvals still apply. No separate bot is needed.
+Expect a read-only proposal, with one batch of questions only if a choice matters. Continue with Spec and Build when ready, or ask for guided delivery so the agent can continue authorized work without manual phase commands. Required decisions and independent checks still apply.
 
-[Other hosts and install paths](#install-and-remove) · [See the Android example below](#worked-example-lite-crma)
+The runnable replay below used Codex. The other rows show setup and entry points, not equivalent end-to-end verification.
 
 ## Worked example: Lite-CRMA
 
@@ -38,6 +50,24 @@ The replay built a signed Android APK. In an isolated Android API 36 emulator, t
 [Browse the Lite-CRMA source and build instructions](https://github.com/cl920401/lite-CRMA) · [Verified source revision](https://github.com/cl920401/lite-CRMA/tree/e0059aad86f778f3aa89c080c647dd1c30f4a07c).
 
 [Follow the actual interaction, what failed, and how to reproduce it](examples/lite-crma.md). No physical Android device, Microsoft Excel, speech recognition, or arbitrary workbook import was verified.
+
+## How it works
+
+**Plan → Spec → Build → Deliver.** Plan is read-only. Spec writes only the agreed documentation. Build reviews the executable skeleton independently before business logic, verifies the result, and stops at delivery. It does not deploy or publish. Use Refine for a small compatible change and Review for an independent read-only check.
+
+![Workflow overview: clarify scope in Plan, pin acceptance in Spec, implement and verify in Build, then hand over at step 17.](docs/images/workflow.en.svg)
+
+## Key documents
+
+| Document | When to use it |
+| --- | --- |
+| [WORKFLOW.md](skills/lg-spec/references/WORKFLOW.md) | Shared rules, numbered steps, authority and evidence gates across the skills. |
+| [CHANGE.md](skills/lg-spec/references/CHANGE.md) | Handoff template for a scoped change: what changed, who owns it, which regression checks ran, and what remains. |
+| [REVIEW_LOG.md](skills/lg-spec/references/REVIEW_LOG.md) | Template only. The authoritative review results live in the project's existing authorized evidence record, or in an explicitly authorized `docs/REVIEW_LOG.md`. Link to that one record from step or module status. |
+| [VALIDATION.md](VALIDATION.md) | Local package checks, evidence limits and what was not verified in a live session. |
+
+<details>
+<summary>Advanced: approvals, host configuration, and troubleshooting</summary>
 
 ## Optional driver
 
@@ -112,16 +142,7 @@ For example, in Authorization mode on Codex, once the product spec is ready, inv
 - **Independent review on demand:** In an independent session, load [`lg-review`](skills/lg-review/SKILL.md) (`$lg-review` in Codex) with the pinned candidate, SPEC, authorized paths, acceptance IDs and evidence. Confirm the candidate, read scope and report before inspection. It reports what is complete, failed, blocked or unverified. Build's independent runtime review and acceptance are separate.
 - **Release or operations, only if needed after step 17:** A production deployment is a separate action, not part of delivery. Confirm the exact candidate, target, verification, and rollback before proceeding.
 
-## Key documents
-
-| Document | When to use it |
-| --- | --- |
-| [WORKFLOW.md](skills/lg-spec/references/WORKFLOW.md) | Shared rules, numbered steps, authority and evidence gates across the skills. |
-| [CHANGE.md](skills/lg-spec/references/CHANGE.md) | Handoff template for a scoped change: what changed, who owns it, which regression checks ran, and what remains. |
-| [REVIEW_LOG.md](skills/lg-spec/references/REVIEW_LOG.md) | Template only. The authoritative review results live in the project's existing authorized evidence record, or in an explicitly authorized `docs/REVIEW_LOG.md`. Link to that one record from step or module status. |
-| [VALIDATION.md](VALIDATION.md) | Local package checks, evidence limits and what was not verified in a live session. |
-
-## Install and remove
+### Install and remove
 
 Copy all five directories from [skills](skills) into a skill root active for the target project. Preserve `agents/` and both bundled workflow resources.
 
@@ -160,6 +181,8 @@ To remove or upgrade, move only the five installed folders out of the search pat
 - If the skill resolves to the wrong copy, inspect the host's project and user skill roots and its permission settings. Use one active copy of the intended version.
 - If Plan cannot load its workflow, restore its bundled `lg-plan/references/WORKFLOW.md` or supply a verified in-project copy matching the digest in the Plan entry. Maintain the canonical copy in `lg-spec/references/WORKFLOW.md`. Run `python3 -B scripts/check.py --sync-plan-workflow` after changing or repackaging it.
 
+</details>
+
 ## Try it on a tiny CLI
 
 Enter these as separate Codex messages, not shell commands:
@@ -180,6 +203,10 @@ At acceptance, record the tested revision, where and how to verify it, pass crit
 For a nontrivial change across sessions, use the [CHANGE.md template](skills/lg-spec/references/CHANGE.md) to record pinned inputs, review evidence, and the next eligible step in an authorized docs path. Tiny same-session changes need no extra file. Pass only pinned references, hard constraints and needed evidence across contexts; a reviewer should not inherit the full chat or developer verdict.
 
 See the [validation record](VALIDATION.md) for prior runs and their coverage. See the [release checklist](RELEASE-CHECKLIST.md) for maintainer checks.
+
+## Feedback
+
+Tried it? [Open an issue](https://github.com/cl920401/lets-grunt/issues/new) with your host and the first step that felt unclear. Leave out secrets and project data.
 
 ## License
 

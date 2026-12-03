@@ -1,31 +1,43 @@
 # Let's Grunt
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [MIT](LICENSE)
 
-先规划，再动工作区。先复核骨架，再写业务逻辑。Let's Grunt 提供四个工作流技能和一个可选的只读复核技能，适用于能加载技能并在项目授权范围内读取共用工作流的工具。
+**先说一句话，定清楚要做什么。写业务逻辑前，先让独立会话复核骨架。**
 
-![工作流总览：Plan 明确范围，Spec 锁定验收，Build 实现和独立验证，第 17 步交付。](docs/images/workflow.zh-CN.svg)
+四个开发工作流技能，加一个可选的独立只读评审。不用另搭 Bot，也不用先填规格模板。有实际取舍才集中问一轮，最多 **3 个关键问题、2 个可跳过的偏好**，答完就给方案。
 
-## Quick Start · 快速上手（Codex）
+[快速上手](#快速上手) · [Android 实战](#实战案例lite-crma) · [看完整流程](#怎么运作)
 
-**1. 安装到一个新项目。** 已有 Git 和 Codex 即可。打开终端，在下面两个目录都还不存在的父目录执行：
+## 快速上手
+
+**1. 选你的工具。** 下面都是项目内路径，不会改全局配置。
+
+| 工具 | 把 `skill_root` 设为 | 在工具里这样开始 |
+| --- | --- | --- |
+| Codex | `.agents/skills` | `$lg-plan` |
+| Claude Code | `.claude/skills` | `/lg-plan` |
+| OpenCode | `.opencode/skills` | 用 `/agents` 选中并核对原生 **Plan**，再加载 `lg-plan` |
+
+**2. 装到一个新项目。** 在 macOS/Linux 终端执行（需要 Git）。按上表选第一行；请在两个同名目录都不存在的父目录运行。
 
 ```sh
+skill_root=.agents/skills
 git clone --depth 1 https://github.com/cl920401/lets-grunt.git lets-grunt-skills &&
-mkdir -p lets-grunt-demo/.agents/skills &&
-cp -R lets-grunt-skills/skills/lg-* lets-grunt-demo/.agents/skills/ &&
+mkdir lets-grunt-demo &&
+mkdir -p "lets-grunt-demo/$skill_root" &&
+cp -R lets-grunt-skills/skills/lg-* "lets-grunt-demo/$skill_root/" &&
 cd lets-grunt-demo
 ```
 
-**2. 在 `lets-grunt-demo` 打开一个新的 Codex 会话。** 把这句话发到对话框，不要在终端执行：
+**3. 在 `lets-grunt-demo` 打开新会话。** 用第一步对应的入口。以 Codex 为例，把这句话发到对话框，不是在终端执行：
 
 ```text
 $lg-plan 做个本地命令行小工具，把标题转成适合放进 URL 的短名。
 ```
 
-**3. 看方案，再往下走。** 有实际取舍才集中答一轮。准备好后按提示调用 `$lg-spec`、`$lg-build`；也可以直接说「带我做到交付，必要的决定或批准确认后就继续」。独立复核和必要批准照常，不用另搭 Bot。
+先拿到一份只读的方案，需要你拍板的事才集中问一轮。准备好后进入 Spec、Build；也可以要求它带你做到交付，在授权范围内自动接续，不用反复手打阶段命令。必要的决定、批准和独立复核仍保留。
 
-[其他宿主与安装路径](#安装与移除) · [看下面的 Android 实战案例](#实战案例lite-crma)
+下面的端到端案例用 Codex 实跑；其他工具这里给的是安装和调用方式，不代表完成了同等验收。
 
 ## 实战案例：Lite-CRMA
 
@@ -38,6 +50,24 @@ $lg-plan 做个本地命令行小工具，把标题转成适合放进 URL 的短
 [查看 Lite-CRMA 源码和构建方法](https://github.com/cl920401/lite-CRMA) · [对应验收的源码版本](https://github.com/cl920401/lite-CRMA/tree/e0059aad86f778f3aa89c080c647dd1c30f4a07c)。
 
 [看真实问答、失败复盘和复现方法](examples/lite-crma.md#中文)。未验证实体手机、微软 Excel、语音识别或任意工作簿导入。
+
+## 怎么运作
+
+**Plan → Spec → Build → 交付。** Plan 只读，Spec 只写已授权的设计文档。Build 先独立复核可运行的骨架，再写业务实现、验收并交付，不自动部署或发布。兼容的小改动走 Refine；需要单独复核时用只读 Review。
+
+![工作流总览：Plan 明确范围，Spec 锁定验收，Build 实现和独立验证，第 17 步交付。](docs/images/workflow.zh-CN.svg)
+
+## 关键文档
+
+| 文档 | 什么时候看 |
+| --- | --- |
+| [WORKFLOW.md](skills/lg-spec/references/WORKFLOW.md) | 查看各技能共用的规则、编号步骤、授权和证据要求。 |
+| [CHANGE.md](skills/lg-spec/references/CHANGE.md) | 小范围变更的交接模板：改了什么、谁负责、跑了哪些回归、还剩什么。 |
+| [REVIEW_LOG.md](skills/lg-spec/references/REVIEW_LOG.md) | 这是模板。正式复核结果记录在项目已有的授权证据记录里；没有时，可在明确授权后用 `docs/REVIEW_LOG.md`。步骤或模块状态只需链接到这一份记录。 |
+| [VALIDATION.md](VALIDATION.md) | 查看本地检查覆盖了什么、证据的边界，以及哪些行为没有在实际会话中验证。 |
+
+<details>
+<summary>进阶：审批、环境配置与故障排查</summary>
 
 ## 可选驱动层
 
@@ -112,16 +142,7 @@ flowchart TD
 - **按需独立复核**。在独立会话加载 [`lg-review`](skills/lg-review/SKILL.md)（Codex 用 `$lg-review`），提供锁定版本、SPEC、授权路径、验收项和证据。确认候选、读取范围和报告后再检查。结果区分已验证、未通过、受阻和未验证。Build 的独立复测和验收另行完成。
 - **发布或运维：** 只有第 17 步完成后、确有上线需求时才另行处理。交付不等于上线；行动前单独确认版本、目标环境、验证方法和回滚方案。
 
-## 关键文档
-
-| 文档 | 什么时候看 |
-| --- | --- |
-| [WORKFLOW.md](skills/lg-spec/references/WORKFLOW.md) | 查看各技能共用的规则、编号步骤、授权和证据要求。 |
-| [CHANGE.md](skills/lg-spec/references/CHANGE.md) | 小范围变更的交接模板：改了什么、谁负责、跑了哪些回归、还剩什么。 |
-| [REVIEW_LOG.md](skills/lg-spec/references/REVIEW_LOG.md) | 这是模板。正式复核结果记录在项目已有的授权证据记录里；没有时，可在明确授权后用 `docs/REVIEW_LOG.md`。步骤或模块状态只需链接到这一份记录。 |
-| [VALIDATION.md](VALIDATION.md) | 查看本地检查覆盖了什么、证据的边界，以及哪些行为没有在实际会话中验证。 |
-
-## 安装与移除
+### 安装与移除
 
 把[五个技能目录](skills)一起复制到目标项目生效的技能路径，保留 `agents/` 和两份配套工作流。
 
@@ -160,6 +181,8 @@ flowchart TD
 - 解析到了错误版本时，检查用户级和项目级搜索路径及权限，只让预期版本生效。
 - Plan 找不到工作流时，恢复它自带的 `lg-plan/references/WORKFLOW.md`，或提供项目内与入口摘要一致的固定副本。只编辑 `lg-spec/references/WORKFLOW.md`。改动或重新打包后，运行 `python3 -B scripts/check.py --sync-plan-workflow` 同步镜像与摘要。
 
+</details>
+
 ## 用一个小 CLI 试跑
 
 分别在 Codex 输入下面四条，而不是在终端执行：
@@ -180,6 +203,10 @@ python3 scripts/check.py
 非平凡的跨会话交接可用 [CHANGE.md 模板](skills/lg-spec/references/CHANGE.md)，在授权位置记录已锁定输入、复核证据和下一步。同一会话里的微小变更不用另建文档。跨上下文只传已锁定引用、硬约束和必要证据，独立复核默认不带原聊天或开发结论。
 
 [验证记录](VALIDATION.md)说明实际跑过的检查；维护者可参考[发布核对单](RELEASE-CHECKLIST.md)。
+
+## 反馈
+
+用起来哪里卡了？[提一个 Issue](https://github.com/cl920401/lets-grunt/issues/new)，告诉我用的工具和第一个不顺的步骤即可。不用附密钥或项目数据。
 
 ## 许可
 
