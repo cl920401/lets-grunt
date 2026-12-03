@@ -4,9 +4,13 @@ English · [简体中文](README.zh-CN.md)
 
 Plan before touching the tree. Review the skeleton before writing business logic. Let's Grunt provides four workflow skills and an optional read-only reviewer. Use a host that can load skill instructions and access the bundled workflow within the project's permissions.
 
+![Workflow overview: clarify scope in Plan, pin acceptance in Spec, implement and verify in Build, then hand over at step 17.](docs/images/workflow.en.svg)
+
 ## Worked example: Lite-CRMA
 
 Start a fresh project with one sentence: `$lg-plan 我想做个小工具，把客户拜访记录存进 Excel。` There is no spec template to fill out and no separate bot to set up.
+
+![Lite-CRMA: one sentence, one round of questions, an independently verified fix, and offline testing of the signed APK and workbook.](docs/images/lite-crma.en.svg)
 
 The replay built a signed Android APK. In an isolated Android API 36 emulator, the app saved a synthetic visit offline, reopened, and appended a second visit without duplication. LibreOffice Viewer opened the same workbook offline. Independent readback verified the two rows and an empty optional cell.
 

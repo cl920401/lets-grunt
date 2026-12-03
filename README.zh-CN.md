@@ -4,9 +4,13 @@
 
 先规划，再动工作区。先复核骨架，再写业务逻辑。Let's Grunt 提供四个工作流技能和一个可选的只读复核技能，适用于能加载技能并在项目授权范围内读取共用工作流的工具。
 
+![工作流总览：Plan 明确范围，Spec 锁定验收，Build 实现和独立验证，第 17 步交付。](docs/images/workflow.zh-CN.svg)
+
 ## 实战案例：Lite-CRMA
 
 在新项目里只说一句：`$lg-plan 我想做个小工具，把客户拜访记录存进 Excel。` 不用先填规格模板，也不用另外搭 bot。
+
+![Lite-CRMA：从一句话需求，经一轮问答、独立复核与修复，到签名 APK 和断网工作簿验收。](docs/images/lite-crma.zh-CN.svg)
 
 这次复跑产出了签名 APK。在隔离的 Android API 36 模拟器里断网保存一笔，重开后追加第二笔，没有重复写入；LibreOffice Viewer 离线打开原工作簿。独立回读核对了两条记录和一个空的可选字段。
 

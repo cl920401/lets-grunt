@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 409" width="720" height="409" role="img" aria-labelledby="title">
+ <title id="title">Lite-CRMA：从一句话到签名 APK</title>
+ <rect x="1" y="1" width="718" height="407" rx="22" fill="#0b1728" stroke="#314563" stroke-width="2"/>
+ <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+ <text x="28" y="40" font-size="17" font-weight="700" fill="#79e2d0">一次真实的 Codex 交付</text>
+ <text x="28" y="77" font-size="31" font-weight="760" fill="#f5f8ff">Lite-CRMA：从一句话到签名 APK</text>
+ <rect x="28" y="103" width="664" height="59" rx="11" fill="#14233a" stroke="#314563"/>
+ <rect x="29" y="113" width="4" height="39" rx="2" fill="#9ec5ff"/>
+ <text x="48" y="127" font-size="20" font-weight="700" fill="#9ec5ff">01  说目标</text>
+ <text x="48" y="151" font-size="20" fill="#f2f6ff">「做个小工具，把客户拜访记录存进 Excel。」</text><path d="M666 156v12m-4-4 4 4 4-4" fill="none" stroke="#829bbc" stroke-width="1.8"/>
+<rect x="28" y="168" width="664" height="59" rx="11" fill="#14233a" stroke="#314563"/>
+ <rect x="29" y="178" width="4" height="39" rx="2" fill="#c9b7ff"/>
+ <text x="48" y="192" font-size="20" font-weight="700" fill="#c9b7ff">02  集中问一轮</text>
+ <text x="48" y="216" font-size="20" fill="#f2f6ff">怎么写入？谁用？记录哪些字段？</text><path d="M666 221v12m-4-4 4 4 4-4" fill="none" stroke="#829bbc" stroke-width="1.8"/>
+<rect x="28" y="233" width="664" height="59" rx="11" fill="#14233a" stroke="#314563"/>
+ <rect x="29" y="243" width="4" height="39" rx="2" fill="#79e2d0"/>
+ <text x="48" y="257" font-size="20" font-weight="700" fill="#79e2d0">03  实现并修复</text>
+ <text x="48" y="281" font-size="20" fill="#f2f6ff">独立复核发现误报保存成功，修复后复测。</text><path d="M666 286v12m-4-4 4 4 4-4" fill="none" stroke="#829bbc" stroke-width="1.8"/>
+<rect x="28" y="298" width="664" height="59" rx="11" fill="#14233a" stroke="#314563"/>
+ <rect x="29" y="308" width="4" height="39" rx="2" fill="#aee482"/>
+ <text x="48" y="322" font-size="20" font-weight="700" fill="#aee482">04  断网验收</text>
+ <text x="48" y="346" font-size="20" fill="#f2f6ff">签名 APK → Android 模拟器 → 同一 XLSX 保留两行。</text>
+ <text x="28" y="386" font-size="18" fill="#b9cee9">LibreOffice Viewer 离线打开同一个工作簿。</text>
+ </g>
+</svg>
