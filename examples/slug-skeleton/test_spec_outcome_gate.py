@@ -14,6 +14,19 @@ def spec_ready_for_build(spec, freeze, walkthrough, confirmation, initiator, *, 
     )
 
 
+def baseline_outcome_matches(spec, owner, grant, receipt):
+    """Illustrate the alternative outcome receipt; not a runtime validator."""
+    return bool(
+        spec and owner and grant and receipt
+        and grant["actor"] == owner and grant["explicit"] and grant["active"]
+        and grant["source"] and grant["time"] and grant["baseline"]
+        and receipt["spec"] == spec and receipt["baseline"] == grant["baseline"]
+        and receipt["independent"] and receipt["reviewer"] and receipt["source"]
+        and receipt["items"] and all(value == "match" for value in receipt["items"])
+        and not receipt["material_change"] and not receipt["conflict"]
+    )
+
+
 class SpecOutcomeGateFixture(unittest.TestCase):
     def setUp(self):
         self.spec = "spec-digest-2"
@@ -44,6 +57,26 @@ class SpecOutcomeGateFixture(unittest.TestCase):
                 self.assertFalse(self.ready(**changes))
         self.assertTrue(self.ready())
 
+    def test_delegated_baseline_matches_only_exact_evidenced_unchanged_scope(self):
+        owner = "verified-initiator"
+        grant = dict(actor=owner, explicit=True, active=True,
+                     source="chat:match-existing-output", time="recorded",
+                     baseline="old-delivery-digest")
+        receipt = dict(spec=self.spec, baseline=grant["baseline"],
+                       independent=True, reviewer="independent-reviewer",
+                       source="review:baseline-match", items=["match", "match"],
+                       material_change=False, conflict=False)
+        self.assertTrue(baseline_outcome_matches(self.spec, owner, grant, receipt))
+        for changes in ({"spec": "old-spec"}, {"baseline": "wrong-baseline"},
+                        {"independent": False}, {"source": ""}, {"items": []},
+                        {"items": ["match", "unverified"]},
+                        {"items": ["match", "mismatch"]},
+                        {"material_change": True}, {"conflict": True}):
+            self.assertFalse(baseline_outcome_matches(self.spec, owner, grant, receipt | changes))
+        for changes in ({"source": ""}, {"explicit": False}, {"active": False},
+                        {"actor": "unverified"}, {"baseline": ""}):
+            self.assertFalse(baseline_outcome_matches(self.spec, owner, grant | changes, receipt))
+
     def test_packaged_entry_points_require_the_handoff(self):
         skills = Path(__file__).resolve().parents[2] / "skills"
         for name, phrase in (
@@ -63,6 +96,8 @@ class SpecOutcomeGateFixture(unittest.TestCase):
         self.assertIn("recorded pass on substance for that exact version", spec)
         self.assertIn("Reuse complete, verifiable #9 evidence", spec)
         self.assertIn("short result card", spec)
+        self.assertIn("Delegated baseline match (opt-in)", spec)
+        self.assertIn("never replaces independent runtime acceptance", spec)
         self.assertRegex(spec, r"After #9 is complete[^\n]+\*\*Manual next step by host\*\*")
         self.assertIn("Record confirmation outside the pinned SPEC", spec)
         build = workflow.split("### A. Skeleton before logic", 1)[1].split(

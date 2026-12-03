@@ -4,6 +4,14 @@ English · [简体中文](README.zh-CN.md)
 
 Plan before touching the tree. Review the skeleton before writing business logic. Let's Grunt provides four workflow skills and an optional read-only reviewer. Use a host that can load skill instructions and access the bundled workflow within the project's permissions.
 
+## Worked example: Lite-CRMA
+
+Start a fresh project with one sentence: `$lg-plan 我想做个小工具，把客户拜访记录存进 Excel。` There is no spec template to fill out and no separate bot to set up.
+
+The replay built a signed Android APK. In an isolated Android API 36 emulator, the app saved a synthetic visit offline, reopened, and appended a second visit without duplication. LibreOffice Viewer opened the same workbook offline. Independent readback verified the two rows and an empty optional cell.
+
+[Follow the actual interaction, what failed, and how to reproduce it](examples/lite-crma.md). No physical Android device, Microsoft Excel, speech recognition, or arbitrary workbook import was verified.
+
 ## Optional driver
 
 [Driver prompt conversion](driver/lg-drive/SKILL.md) is a separate coordinator-side skill, not part of the five executor entries. Apply it automatically before each outbound project-task prompt. The owner can speak casually; facts and permissions are preserved, and the driver only asks about material decisions. Nothing is activated in a host merely by installing the main package.
@@ -36,7 +44,11 @@ Before asking a person to confirm, the executor self-checks and obtains independ
 
 ## How numbered steps advance
 
-Plan and Spec show the in-scope design and confirmed choices first. Answer material tradeoffs at the end under **Needs your decision**, in a native question card when available. Reversible defaults appear in the design. Step authorization, initiator confirmation and missing evidence get separate labels when needed. Required replies hold only the dependent work. The completed phase ends with one manual next-step hint.
+Plan and Spec start from what you already said. If choices remain, the skill asks in one batch: up to 3 key questions and 2 optional preferences. After your reply it shows the proposal; you decide whether to clarify or refine further. The design shows confirmed choices and provisional defaults separately. Answer material tradeoffs at the end under **Needs your decision**, in a native question card when available. Reversible defaults appear in the design. Step authorization, initiator confirmation and missing evidence get separate labels when needed. Required replies hold only the dependent work. The completed phase ends with one manual next-step hint.
+
+For an existing deliverable, the initiator can explicitly say “match the version we already shipped.” A recorded independent match can close the Spec outcome without another routine reply. Material differences or missing evidence still need resolution; Build approvals and runtime acceptance stay separate.
+
+For explicitly guided end-to-end delivery, answer genuine decisions in one batch (native card or numbered text), then the authorized agent or coordinator continues without asking you to type phase commands. Independent checks and mandatory approvals are unchanged. On Claude Code, install the five folders together in `.claude/skills/` and start with `/lg-plan`. See the [Claude Code skill docs](https://code.claude.com/docs/en/skills).
 
 Plan has **3** milestones, Spec **6**, Build **8**, and Refine **3**. The diagram below shows Authorization mode. Trust mode follows the same numbered steps, but after self-review it requests fresh confirmation from eligible confirmers without requiring owner re-entry. In Authorization mode, once a confirmed milestone finishes, call the **same skill again** to work toward its next milestone. Start another mode only by calling it separately.
 

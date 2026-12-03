@@ -42,6 +42,16 @@ class PreHumanReviewFixture(unittest.TestCase):
                 self.assertTrue(can_ask_human(Review(source=source), executor="executor",
                                              expected=("rev-1", "scope-1", "prior-1")))
 
+    def test_narrow_review_repair_keeps_current_version_and_affected_dependencies(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / "skills/lg-spec/references/WORKFLOW.md").read_text()
+        section = workflow.split("For a narrow repair", 1)[1].split("\n\n", 1)[0]
+        for phrase in ("pin the prior draft", "exact replacements", "dependent references",
+                       "old conflicting wording is gone", "exact new version",
+                       "dependencies are verified unchanged", "widen only the affected review",
+                       "does not count as a pass on the new version", "adds no step or user decision"):
+            self.assertIn(phrase, section)
+
     def test_first_step_requires_scope_review_and_review_is_not_confirmation(self):
         root = Path(__file__).resolve().parents[2]
         workflow = (root / "skills/lg-spec/references/WORKFLOW.md").read_text()
@@ -49,6 +59,8 @@ class PreHumanReviewFixture(unittest.TestCase):
             "## Authority", 1)[0]
         for phrase in ("first step", "still review the proposed scope", "only after",
                        "minimum deliverable", "full outcome review for Spec #9",
+                       "authoritative close or supersession receipt",
+                       "earlier draft statements historical", "mark the state unverified",
                        "Tool names and receipt formats can vary",
                        "neither step confirmation nor the later independent acceptance"):
             self.assertIn(phrase, section)

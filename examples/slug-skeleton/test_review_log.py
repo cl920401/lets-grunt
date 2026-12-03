@@ -22,8 +22,11 @@ class ReviewLogPackage(unittest.TestCase):
         ref = Path(__file__).resolve().parents[2] / "skills/lg-spec/references"
         log = (ref / "REVIEW_LOG.md").read_text(encoding="utf-8")
         change = (ref / "CHANGE.md").read_text(encoding="utf-8")
-        for event in ("Independent Spec Review", "Spec paper walkthrough",
-                      "Initiator outcome confirmation"):
+        for event in ("Independent Spec Review", "Spec paper walkthrough"):
             self.assertIn(f"**{event}**", log)
             self.assertIn(f"| {event} (#9) |", change)
+        self.assertIn("**Initiator outcome confirmation**", log)
+        self.assertIn("**Delegated baseline match**", log)
+        self.assertIn("| Product outcome (#9) |", change)
+        self.assertIn("original baseline direction and the independent all-match comparison", change)
         self.assertIn("formal confirmation type only for numbered-step authorization", log)

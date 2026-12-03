@@ -8,7 +8,7 @@ Use for a substantive change handed to another session, agent, or reviewer. Reus
 | Spec | Exact path plus commit or content digest |
 | Independent Spec Review (#9) | Link to the reviewer's result for the same SPEC version, covering problem, value, direction and tradeoffs |
 | Spec paper walkthrough (#9) | Link to the representative scenarios, expected outcome and gaps for the same SPEC version |
-| Initiator outcome confirmation (#9) | Link to the verified initiator's original explicit confirmation, with actor ID, time and the exact SPEC version |
+| Product outcome (#9) | Link the verified initiator’s original exact-version confirmation, or link their original baseline direction and the independent all-match comparison; include actors, times and pinned versions |
 | Skeleton review | Exact artifact version, independent reviewer, checks and result or BLOCKED |
 | Implementation | Exact candidate version, changed paths, developer checks |
 | Independent acceptance | Reviewer, exact implementation version, checks and outcomes or BLOCKED |
