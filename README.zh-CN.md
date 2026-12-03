@@ -6,6 +6,27 @@
 
 ![工作流总览：Plan 明确范围，Spec 锁定验收，Build 实现和独立验证，第 17 步交付。](docs/images/workflow.zh-CN.svg)
 
+## Quick Start · 快速上手（Codex）
+
+**1. 安装到一个新项目。** 已有 Git 和 Codex 即可。打开终端，在下面两个目录都还不存在的父目录执行：
+
+```sh
+git clone --depth 1 https://github.com/cl920401/lets-grunt.git lets-grunt-skills &&
+mkdir -p lets-grunt-demo/.agents/skills &&
+cp -R lets-grunt-skills/skills/lg-* lets-grunt-demo/.agents/skills/ &&
+cd lets-grunt-demo
+```
+
+**2. 在 `lets-grunt-demo` 打开一个新的 Codex 会话。** 把这句话发到对话框，不要在终端执行：
+
+```text
+$lg-plan 做个本地命令行小工具，把标题转成适合放进 URL 的短名。
+```
+
+**3. 看方案，再往下走。** 有实际取舍才集中答一轮。准备好后按提示调用 `$lg-spec`、`$lg-build`；也可以直接说「带我做到交付，必要的决定或批准确认后就继续」。独立复核和必要批准照常，不用另搭 Bot。
+
+[其他宿主与安装路径](#安装与移除) · [看下面的 Android 实战案例](#实战案例lite-crma)
+
 ## 实战案例：Lite-CRMA
 
 在新项目里只说一句：`$lg-plan 我想做个小工具，把客户拜访记录存进 Excel。` 不用先填规格模板，也不用另外搭 bot。

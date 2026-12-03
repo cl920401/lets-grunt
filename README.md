@@ -6,6 +6,27 @@ Plan before touching the tree. Review the skeleton before writing business logic
 
 ![Workflow overview: clarify scope in Plan, pin acceptance in Spec, implement and verify in Build, then hand over at step 17.](docs/images/workflow.en.svg)
 
+## Quick Start · Codex
+
+**1. Install into a new demo project.** With Git and Codex available, run this in a parent folder where neither name below exists:
+
+```sh
+git clone --depth 1 https://github.com/cl920401/lets-grunt.git lets-grunt-skills &&
+mkdir -p lets-grunt-demo/.agents/skills &&
+cp -R lets-grunt-skills/skills/lg-* lets-grunt-demo/.agents/skills/ &&
+cd lets-grunt-demo
+```
+
+**2. Open a new Codex session in `lets-grunt-demo`.** Paste this into Codex chat, not your shell:
+
+```text
+$lg-plan Build a small local CLI that turns a title into a URL slug.
+```
+
+**3. Review the plan and move forward.** Answer the question batch only if needed. Follow the suggested next entry (`$lg-spec`, then `$lg-build`) when ready. Or tell Codex, “Guide this through delivery and continue after each required decision or approval.” Independent checks and step approvals still apply. No separate bot is needed.
+
+[Other hosts and install paths](#install-and-remove) · [See the Android example below](#worked-example-lite-crma)
+
 ## Worked example: Lite-CRMA
 
 Start a fresh project with one sentence: `$lg-plan 我想做个小工具，把客户拜访记录存进 Excel。` There is no spec template to fill out and no separate bot to set up.
