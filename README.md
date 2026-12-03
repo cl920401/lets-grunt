@@ -10,6 +10,8 @@ Start a fresh project with one sentence: `$lg-plan 我想做个小工具，把�
 
 The replay built a signed Android APK. In an isolated Android API 36 emulator, the app saved a synthetic visit offline, reopened, and appended a second visit without duplication. LibreOffice Viewer opened the same workbook offline. Independent readback verified the two rows and an empty optional cell.
 
+[Browse the Lite-CRMA source and build instructions](https://github.com/cl920401/lite-CRMA) · [Verified source revision](https://github.com/cl920401/lite-CRMA/tree/e0059aad86f778f3aa89c080c647dd1c30f4a07c).
+
 [Follow the actual interaction, what failed, and how to reproduce it](examples/lite-crma.md). No physical Android device, Microsoft Excel, speech recognition, or arbitrary workbook import was verified.
 
 ## Optional driver

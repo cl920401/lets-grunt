@@ -10,6 +10,8 @@
 
 这次复跑产出了签名 APK。在隔离的 Android API 36 模拟器里断网保存一笔，重开后追加第二笔，没有重复写入；LibreOffice Viewer 离线打开原工作簿。独立回读核对了两条记录和一个空的可选字段。
 
+[查看 Lite-CRMA 源码和构建方法](https://github.com/cl920401/lite-CRMA) · [对应验收的源码版本](https://github.com/cl920401/lite-CRMA/tree/e0059aad86f778f3aa89c080c647dd1c30f4a07c)。
+
 [看真实问答、失败复盘和复现方法](examples/lite-crma.md#中文)。未验证实体手机、微软 Excel、语音识别或任意工作簿导入。
 
 ## 可选驱动层
